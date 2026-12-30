@@ -1,0 +1,20 @@
+name: Runner Diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - name: Verify runner
+        run: |
+          echo 'Runner allocated successfully'
+          cat /etc/os-release
+          uname -a
+          echo "Image: ${ImageVersion:-unknown}"
